@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  pageCount        Int
+  publishedDate    Json
+  thumbnailUrl     String?
+  shortDescription String?
+  longDescription  String?
+  status           String   @default("PUBLISH")
+  authors          String[]
+
+  @@map("books")
+}
